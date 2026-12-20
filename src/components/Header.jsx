@@ -1,7 +1,19 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 export default function Header({ searchQuery, setSearchQuery, setIsMobileOpen, onOpenAddTask, notificationsCount = 3 }) {
   const [showNotifications, setShowNotifications] = useState(false);
+  const { user, logout, isSubmitting } = useAuth();
+  const navigate = useNavigate();
+
+  const displayName = user?.name || user?.fullName || user?.email || 'OPERATOR';
+  const displaySubline = user?.role || user?.email || 'AUTHENTICATED';
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/login', { replace: true });
+  };
 
   return (
     <header className="top-header">
@@ -155,13 +167,25 @@ export default function Header({ searchQuery, setSearchQuery, setIsMobileOpen, o
             }}
           />
           <div className="hidden sm:block">
-            <div className="font-headline" style={{ fontSize: '0.8rem', fontWeight: 800, lineHeight: 1.1 }}>
-              GROPIUS W.
+            <div className="font-headline" style={{ fontSize: '0.8rem', fontWeight: 800, lineHeight: 1.1, textTransform: 'uppercase' }}>
+              {displayName}
             </div>
             <div className="font-mono" style={{ fontSize: '0.65rem', color: 'var(--color-text-muted)' }}>
-              MASTER LEAD
+              {displaySubline}
             </div>
           </div>
+          <button
+            type="button"
+            onClick={handleLogout}
+            disabled={isSubmitting}
+            className="bauhaus-btn bauhaus-btn-sm bauhaus-btn-danger"
+            title="Sign out"
+            aria-label="Logout"
+            style={{ marginLeft: '0.25rem', opacity: isSubmitting ? 0.7 : 1 }}
+          >
+            <span className="material-symbols-outlined" style={{ fontSize: '1rem' }}>logout</span>
+            <span>{isSubmitting ? 'Exiting...' : 'Logout'}</span>
+          </button>
         </div>
       </div>
     </header>
