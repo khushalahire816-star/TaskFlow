@@ -2,6 +2,8 @@ const express = require('express');
 const dns = require("dns");
 dns.setServers(["1.1.1.1", "8.8.8.8"])
 const cors = require('cors');
+const cookieParser = require('cookie-parser');
+const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 
@@ -17,6 +19,12 @@ app.use(
 
 // Parse incoming JSON request bodies
 app.use(express.json());
+
+// Parse cookies from incoming requests
+app.use(cookieParser());
+
+// Authentication routes
+app.use('/api/auth', authRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
