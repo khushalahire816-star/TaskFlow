@@ -92,13 +92,14 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
-  const register = useCallback(async ({ fullName, email, password }) => {
+  const register = useCallback(async ({ fullName, email, password, confirmPassword }) => {
     setIsSubmitting(true);
     try {
       const data = await registerRequest({
-        name: fullName.trim(),
+        fullName: fullName.trim(),
         email: email.trim(),
         password,
+        confirmPassword,
       });
 
       const registeredUser = extractUserFromResponse(data);
