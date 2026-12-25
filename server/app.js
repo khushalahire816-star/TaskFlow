@@ -4,6 +4,7 @@ dns.setServers(["1.1.1.1", "8.8.8.8"])
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const authRoutes = require('./routes/authRoutes');
+const taskRoutes = require('./routes/taskRoutes');
 
 const app = express();
 
@@ -25,6 +26,9 @@ app.use(cookieParser());
 
 // Authentication routes
 app.use('/api/auth', authRoutes);
+
+// Task routes
+app.use('/api/tasks', taskRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
